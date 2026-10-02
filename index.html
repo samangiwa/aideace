@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AIDeaCE 2027 — Coming soon</title>
+<meta name="description" content="AIDeaCE 2027: AI in Design and Creative Exercises. Coming soon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mat: #1E5B47;
+  --mat-deep: #164536;
+  --mat-line: rgba(232, 244, 226, .14);
+  --mat-tick: rgba(232, 244, 226, .45);
+  --chalk: #EEF5E6;
+  --eraser: #F48FB0;
+  --paper: #F4F5F0;
+  --paper-2: #E7EAE1;
+  --ink: #1B2B25;
+  --ink-soft: #4A5C54;
+  --rule: #C9D0C3;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #142019; --paper-2: #1B2A22; --ink: #E4ECDF; --ink-soft: #A9B8AE; --rule: #2F4238; }
+}
+:root[data-theme="dark"] { --paper: #142019; --paper-2: #1B2A22; --ink: #E4ECDF; --ink-soft: #A9B8AE; --rule: #2F4238; }
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--eraser); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Hero: the cutting mat */
+.hero {
+  position: relative; overflow: hidden; color: var(--chalk);
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px),
+    linear-gradient(rgba(232,244,226,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,244,226,.06) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+  min-height: 88vh; display: flex; flex-direction: column;
+}
+.ruler {
+  position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  background-image: linear-gradient(90deg, var(--mat-tick) 1px, transparent 1px), linear-gradient(90deg, var(--mat-tick) 1px, transparent 1px);
+  background-size: 120px 22px, 24px 9px; background-repeat: repeat-x; pointer-events: none;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 2.5rem; font-family: var(--display); }
+.topbar .brand { font-weight: 800; font-size: 1.15rem; }
+.topbar a { font-size: .95rem; text-underline-offset: 4px; opacity: .9; }
+.hero-grid {
+  flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center;
+  padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3.5rem, 8vw, 6rem);
+}
+.stamp {
+  display: inline-block; font-family: var(--display); font-weight: 600; font-size: 1rem;
+  color: var(--mat-deep); background: var(--eraser); padding: .35rem .9rem; border-radius: 999px;
+  margin-bottom: 1.5rem; transform: rotate(-2deg);
+}
+.wordmark { font-family: var(--display); font-weight: 800; font-size: clamp(3.6rem, 12vw, 9.5rem); line-height: .86; letter-spacing: -.045em; margin: 0 0 1.25rem; }
+.wordmark .yr { display: block; font-weight: 400; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 2px var(--chalk); }
+.subtitle { font-family: var(--display); font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 600; line-height: 1.25; max-width: 22ch; margin: 0 0 1.25rem; }
+.lede { max-width: 46ch; margin: 0 0 2rem; opacity: .9; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { font-family: var(--display); font-weight: 600; font-size: 1rem; text-decoration: none; padding: .85rem 1.35rem; border-radius: 999px; border: 2px solid var(--chalk); display: inline-block; cursor: pointer; }
+.btn-solid { background: var(--chalk); color: var(--mat-deep); }
+.btn-solid:hover { background: var(--eraser); border-color: var(--eraser); }
+.btn-line { background: transparent; color: var(--chalk); }
+.btn-line:hover { background: rgba(238,245,230,.12); }
+
+/* Exercise generator */
+.exercise { background: var(--paper); color: var(--ink); border-radius: 4px; padding: 1.75rem 1.75rem 1.5rem; box-shadow: 0 1px 0 var(--rule), 12px 14px 0 rgba(0,0,0,.18); transform: rotate(1.2deg); position: relative; }
+.exercise::before { content: ""; position: absolute; top: -12px; left: 50%; width: 92px; height: 24px; transform: translateX(-50%) rotate(-3deg); background: rgba(244,143,176,.75); }
+.exercise h2 { font-family: var(--display); font-size: 1.15rem; font-weight: 600; margin: 0 0 .25rem; }
+.exercise .hint { font-size: 1rem; color: var(--ink-soft); margin: 0 0 1rem; }
+.prompt { font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.4; min-height: 6.5em; margin: 0 0 1.25rem; }
+.prompt .slot { background: linear-gradient(transparent 62%, rgba(244,143,176,.5) 62%); padding: 0 .1em; transition: opacity .25s; }
+.prompt.swap .slot { opacity: 0; }
+.exercise-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px dashed var(--rule); padding-top: 1rem; }
+.exercise-foot small { font-family: var(--display); font-size: .85rem; color: var(--ink-soft); }
+.btn-ink { background: var(--ink); color: var(--paper); border-color: var(--ink); font-size: .95rem; padding: .65rem 1.1rem; }
+.btn-ink:hover { background: var(--mat); border-color: var(--mat); color: var(--chalk); }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .exercise { transform: none; max-width: 560px; } .hero { min-height: 0; } }
+
+/* Sections */
+section.block { padding-block: clamp(4rem, 8vw, 6rem); border-bottom: 1px solid var(--rule); }
+.block-head { display: grid; grid-template-columns: 1fr 2fr; gap: 2.5rem; }
+.block h2 { font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1; letter-spacing: -.03em; margin: 0; }
+@media (max-width: 760px) { .block-head { grid-template-columns: 1fr; gap: 1.25rem; } }
+
+/* Previous workshop */
+.past { display: grid; grid-template-columns: auto 1fr; gap: 1.5rem 2rem; border-top: 2px solid var(--ink); padding-top: 1.75rem; }
+.past .date { font-family: var(--display); line-height: 1; text-align: center; min-width: 6.5rem; }
+.past .date b { display: block; font-size: 3.25rem; font-weight: 800; letter-spacing: -.03em; color: var(--mat); }
+:root[data-theme="dark"] .past .date b { color: var(--eraser); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .past .date b { color: var(--eraser); } }
+.past .date span { font-size: 1rem; }
+.past h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 .4rem; }
+.past .venue { font-family: var(--display); color: var(--ink-soft); font-size: 1rem; margin: 0 0 1rem; }
+.past p { margin: 0 0 1.25rem; max-width: 62ch; }
+.past .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--display); font-weight: 600; }
+.past .links a { text-underline-offset: 4px; }
+@media (max-width: 560px) { .past { grid-template-columns: 1fr; } .past .date { text-align: left; } }
+
+/* Notify */
+.updates { background: var(--paper-2); }
+.updates p.intro { margin: 0 0 1.5rem; color: var(--ink-soft); font-size: 1.2rem; max-width: 52ch; }
+.signup { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 560px; }
+.signup label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.signup input { flex: 1 1 260px; font: 1.05rem var(--text); padding: .85rem 1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 999px; }
+.signup .btn-ink { padding: .85rem 1.35rem; font-size: 1rem; }
+.signup-msg { font-family: var(--display); margin: 1rem 0 0; min-height: 1.6em; }
+.signup-msg.err { color: #B4234F; }
+:root[data-theme="dark"] .signup-msg.err { color: var(--eraser); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .signup-msg.err { color: var(--eraser); } }
+
+.site-foot { background: var(--mat-deep); color: var(--chalk); padding-block: 2.5rem; font-family: var(--display); font-size: .95rem; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.site-foot p { margin: 0; opacity: .85; }
+.site-foot a { text-underline-offset: 3px; }
+.site-foot .credit { flex-basis: 100%; font-size: .85rem; opacity: .65; border-top: 1px solid var(--mat-line); padding-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="ruler" aria-hidden="true"></div>
+    <div class="wrap topbar">
+      <span class="brand">AIDeaCE</span>
+      <a href="#previous">Previous workshop</a>
+    </div>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="stamp">Coming soon</span>
+        <h1 class="wordmark" id="hero-title">AIDeaCE<span class="yr">2027</span></h1>
+        <p class="subtitle">AI in Design and Creative Exercises</p>
+        <p class="lede">The next chapter of our workshop on AI in design and creative education. Details on dates, venue and the call for contributions are on their way.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#notify">Notify me</a>
+          <a class="btn btn-line" href="https://sites.google.com/view/aianddesignedu" target="_blank" rel="noopener">See the 2026 workshop</a>
+        </div>
+      </div>
+
+      <div class="exercise" aria-live="polite">
+        <h2>While you wait, try a sketch</h2>
+        <p class="hint">Grab a pen and paper. A quick sketching activity, drawn at random.</p>
+        <p class="prompt" id="prompt">
+          Sketch <span class="slot" data-k="subject">a chair for a waiting room</span>
+          <span class="slot" data-k="technique">as six 30-second thumbnails</span>.
+          <span class="slot" data-k="twist">Then ask an AI to describe your best one, and redraw it from the description only.</span>
+          <span class="slot" data-k="limit">Total time: 10 minutes.</span>
+        </p>
+        <div class="exercise-foot">
+          <small id="count">Sketch 1</small>
+          <button class="btn btn-ink" id="shuffle" type="button">Give me another sketch</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="previous" aria-labelledby="prev-title">
+    <div class="wrap block-head">
+      <h2 id="prev-title">Previous workshop</h2>
+      <article class="past">
+        <div class="date"><b>13</b><span>July 2026</span></div>
+        <div>
+          <h3>Mapping the Landscape of AI in Design and Creative Education</h3>
+          <p class="venue">Held with the ACM Creativity and Cognition Conference 2026</p>
+          <p>Through working group activities, the workshop examined how AI is changing the way students ideate, iterate and produce work, and how educators can integrate it critically and transparently while protecting reflective, process-based learning.</p>
+          <div class="links">
+            <a href="https://sites.google.com/view/aianddesignedu" target="_blank" rel="noopener">Workshop website</a>
+            <a href="https://sites.google.com/view/aianddesignedu/program" target="_blank" rel="noopener">Program</a>
+            <a href="https://sites.google.com/view/aianddesignedu/participants" target="_blank" rel="noopener">Participants</a>
+            <a href="https://sites.google.com/view/aianddesignedu/organizers" target="_blank" rel="noopener">Organizers</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block updates" id="notify" aria-labelledby="notify-title">
+    <div class="wrap block-head">
+      <h2 id="notify-title">Notify me</h2>
+      <div>
+        <p class="intro">Leave your email and we'll let you know when AIDeaCE 2027 is announced.</p>
+        <form class="signup" id="signup" novalidate>
+          <label for="email">Email address</label>
+          <input id="email" type="email" name="email" placeholder="you@university.edu" autocomplete="email" required>
+          <button class="btn btn-ink" type="submit">Notify me</button>
+        </form>
+        <p class="signup-msg" id="signup-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>AIDeaCE 2027</b> · AI in Design and Creative Exercises</p>
+    <p>Questions? <a href="mailto:contact@aideace.org">contact@aideace.org</a></p>
+    <p class="credit">Designed with <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var parts = {
+    subject: ['a chair for a waiting room', 'a lamp for reading in bed', 'a bus stop for a rainy city', 'a tool for opening jars', 'a phone stand made of one material', 'a playground for older adults', 'a logo for a neighborhood bakery', 'a backpack for a day in the mountains', 'the front door of a library', 'a kettle with a strong personality'],
+    technique: ['as six 30-second thumbnails', 'without lifting your pen', 'with your non-dominant hand', 'using only straight lines', 'from three different viewpoints', 'as a silhouette in solid black', 'at the size of a postage stamp', 'with eyes closed for the first line'],
+    twist: [
+      'Then ask an AI to describe your best one, and redraw it from the description only.',
+      'Then generate one AI image of the same idea and sketch what it got wrong.',
+      'Then ask an AI for three critiques and sketch a response to one.',
+      'Then swap sketches with someone nearby and push theirs one step further.',
+      'Then annotate each sketch with the one decision that matters most.',
+      'Then combine your two weakest sketches into a new one.',
+      'Then ask an AI to name your sketch, and draw what that name suggests.'
+    ],
+    limit: ['Total time: 10 minutes.', 'Total time: 5 minutes.', 'Take 15 minutes, no erasing.', 'Stop after one page.', 'Take 8 minutes, then pick a favorite.']
+  };
+  var promptEl = document.getElementById('prompt');
+  var countEl = document.getElementById('count');
+  var n = 1;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pick(list, current) {
+    var c; do { c = list[Math.floor(Math.random() * list.length)]; } while (c === current && list.length > 1); return c;
+  }
+  document.getElementById('shuffle').addEventListener('click', function () {
+    var slots = promptEl.querySelectorAll('.slot');
+    var apply = function () {
+      slots.forEach(function (s) { s.textContent = pick(parts[s.dataset.k], s.textContent); });
+      promptEl.classList.remove('swap');
+      n += 1; countEl.textContent = 'Sketch ' + n;
+    };
+    if (reduce) { apply(); return; }
+    promptEl.classList.add('swap'); setTimeout(apply, 250);
+  });
+
+  // Front-end only; connect to your mailing service
+  var form = document.getElementById('signup');
+  var msg = document.getElementById('signup-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    msg.classList.toggle('err', !ok);
+    if (!ok) { msg.textContent = 'Enter an email address like name@example.org.'; form.email.focus(); return; }
+    msg.textContent = 'Thanks. We\u2019ll email ' + email + ' when AIDeaCE 2027 is announced.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
