@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Metaphors — AIDeaCE 2027</title>
+<meta name="description" content="Eight metaphors for the role of AI in design and creative education, from AI as inspiration to AI as a backward-looking future.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mat: #1E5B47;
+  --mat-deep: #164536;
+  --mat-line: rgba(232, 244, 226, .14);
+  --mat-tick: rgba(232, 244, 226, .45);
+  --chalk: #EEF5E6;
+  --eraser: #F48FB0;
+  --paper: #F4F5F0;
+  --paper-2: #E7EAE1;
+  --ink: #1B2B25;
+  --ink-soft: #4A5C54;
+  --rule: #C9D0C3;
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --text: "Newsreader", Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --paper: #142019; --paper-2: #1B2A22; --ink: #E4ECDF; --ink-soft: #A9B8AE; --rule: #2F4238; }
+}
+:root[data-theme="dark"] { --paper: #142019; --paper-2: #1B2A22; --ink: #E4ECDF; --ink-soft: #A9B8AE; --rule: #2F4238; }
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 1.125rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--eraser); outline-offset: 3px; border-radius: 2px; }
+.wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Header: the cutting mat */
+.hero {
+  position: relative; overflow: hidden; color: var(--chalk);
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px),
+    linear-gradient(rgba(232,244,226,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232,244,226,.06) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+.ruler {
+  position: absolute; left: 0; right: 0; top: 0; height: 22px;
+  background-image: linear-gradient(90deg, var(--mat-tick) 1px, transparent 1px), linear-gradient(90deg, var(--mat-tick) 1px, transparent 1px);
+  background-size: 120px 22px, 24px 9px; background-repeat: repeat-x; pointer-events: none;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; padding-top: 2.5rem; font-family: var(--display); }
+.topbar .brand { font-weight: 800; font-size: 1.15rem; text-decoration: none; }
+.topbar a { font-size: .95rem; text-underline-offset: 4px; opacity: .9; }
+.hero-body { padding-block: clamp(3rem, 7vw, 5rem) clamp(3rem, 7vw, 5rem); }
+.hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.75rem, 8vw, 6rem); line-height: .92; letter-spacing: -.04em; margin: 0 0 1.25rem; }
+.hero .lede { max-width: 52ch; margin: 0; font-size: 1.25rem; opacity: .9; }
+
+/* Metaphor cards */
+.metaphors { padding-block: clamp(3rem, 7vw, 5rem); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 1.75rem; counter-reset: m; }
+.card {
+  counter-increment: m; position: relative; background: var(--paper-2); border-top: 2px solid var(--ink);
+  border-radius: 0 0 4px 4px; padding: 1.5rem 1.5rem 1.75rem; display: flex; flex-direction: column; gap: .75rem;
+}
+.card::before {
+  content: counter(m, decimal-leading-zero); font-family: var(--display); font-weight: 800; font-size: 1rem; letter-spacing: .04em;
+  color: var(--mat);
+}
+:root[data-theme="dark"] .card::before { color: var(--eraser); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card::before { color: var(--eraser); } }
+.card h2 { font-family: var(--display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.02em; margin: 0; }
+.card h2 span { background: linear-gradient(transparent 62%, rgba(244,143,176,.5) 62%); padding: 0 .1em; margin-left: -.1em; }
+.card p { margin: 0; color: var(--ink-soft); }
+
+.site-foot { background: var(--mat-deep); color: var(--chalk); padding-block: 2.5rem; font-family: var(--display); font-size: .95rem; }
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+.site-foot p { margin: 0; opacity: .85; }
+.site-foot a { text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="wrap topbar">
+    <a class="brand" href="/">AIDeaCE</a>
+    <a href="/">Back to home</a>
+  </div>
+  <div class="wrap hero-body">
+    <h1>AI Metaphors</h1>
+    <p class="lede">Ways of framing the role of AI in design and creative education.</p>
+  </div>
+</header>
+
+<main class="wrap metaphors">
+  <ol class="grid">
+    <li class="card">
+      <h2><span>AI as inspiration</span></h2>
+      <p>AI is used upstream to stimulate ideation (e.g., moodboards, prompts, alternative framings), expanding the solution space without necessarily determining final form or decisions.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as material</span></h2>
+      <p>AI becomes a focal part of dynamic and interactive artefacts, prompts and API calls are (re)configured through interaction, and temporal unfolding is a key aspect of form.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as co-creator / co-designer / critic</span></h2>
+      <p>AI functions as an interactive partner that proposes, challenges, or evaluates options, shaping choices through dialogic iteration (e.g., critique prompts, comparison sets), with authorship distributed across human-AI interaction.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as co-learner</span></h2>
+      <p>AI is positioned alongside the student as a learner rather than an expert (e.g., a “teachable” agent that students must brief, explain their design rationale to, or correct), so that articulating and defending design reasoning becomes the learning activity itself. In this way, attention is shifted from the quality of AI outputs to the student’s development of their own understanding.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as a maker</span></h2>
+      <p>AI is positioned as an autonomous producer of artefacts (sometimes end-to-end), shifting emphasis from making to specifying, supervising, and verifying outputs—and raising questions of responsibility, provenance, and quality control.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as a frictional process</span></h2>
+      <p>AI is intentionally configured to introduce “productive friction” (constraints, disclosure requirements, reflection prompts, slowdowns) to preserve learning outcomes such as reasoning, iteration, and values-based decision-making.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as culture</span></h2>
+      <p>AI is understood as a sociotechnical system that carries norms, aesthetics, and power relations (e.g., dataset histories, platform incentives), influencing what is seen as “good” design and who is recognised as a legitimate creator. Alternative narratives such as Small AI invite critical reflection on scale and on whose values and creative traditions are centred in AI systems.</p>
+    </li>
+    <li class="card">
+      <h2><span>AI as a backward-looking future</span></h2>
+      <p>AI reflects historic data including previous future imaginaries. How might we use these collective memories of things yet to come to motivate pedagogies that invite critical interrogation of the present and counterfactual speculation, beyond remixes of prior greatest hits?</p>
+    </li>
+  </ol>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>AIDeaCE 2027</b> · AI in Design and Creative Exercises</p>
+    <p>Questions? <a href="mailto:contact@aideace.org">contact@aideace.org</a></p>
+  </div>
+</footer>
+</body>
+</html>
