@@ -92,6 +92,9 @@ section.block { padding-block: var(--s6); }
 .block-head > div > :last-child { margin-bottom: 0; }
 .alt { background: var(--band); }
 .note { font-family: var(--head); font-size: 1rem; color: var(--soft); }
+.form-fields { margin: 0 0 var(--s3); padding-left: 1.25rem; max-width: 62ch; }
+.form-fields li { margin-bottom: .35rem; }
+.form-fields li::marker { color: var(--accent); }
 @media (max-width: 860px) { .block-head { grid-template-columns: 1fr; gap: var(--s3); } .block-head > h2 { position: static; } section.block { padding-block: var(--s5); } }
 
 /* ---------- Lists: ruled margin notes instead of boxed cards ---------- */
