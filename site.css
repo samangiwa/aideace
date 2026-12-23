@@ -61,6 +61,27 @@ a:hover { text-decoration-thickness: 2px; }
 .topbar nav a { font-size: 1.0625rem; font-weight: 500; text-decoration: none; padding-block: .25rem; border-bottom: 3px solid transparent; }
 .topbar nav a:hover { border-bottom-color: rgba(255,255,255,.55); }
 .topbar nav a[aria-current="page"] { border-bottom-color: var(--eraser); font-weight: 700; }
+
+/* Mobile menu (button added by nav.js; without JS the links stay visible) */
+.nav-toggle { display: none; }
+@media (max-width: 860px) {
+  .site-nav.has-toggle .topbar { align-items: center; }
+  .site-nav.has-toggle .nav-toggle { display: inline-flex; align-items: center; gap: var(--s1); min-height: 44px; padding: var(--s1) var(--s2); margin-right: calc(-1 * var(--s2)); background: none; border: 0; color: inherit; font: inherit; font-weight: 600; font-size: 1.0625rem; cursor: pointer; }
+  .nav-toggle-icon, .nav-toggle-icon span, .nav-toggle-icon span::before, .nav-toggle-icon span::after { display: block; width: 22px; height: 2px; }
+  .nav-toggle-icon { position: relative; height: 16px; }
+  .nav-toggle-icon span { position: absolute; top: 7px; background: currentColor; }
+  .nav-toggle-icon span::before, .nav-toggle-icon span::after { content: ""; position: absolute; left: 0; background: currentColor; transition: transform .2s ease; }
+  .nav-toggle-icon span::before { transform: translateY(-7px); }
+  .nav-toggle-icon span::after { transform: translateY(7px); }
+  .nav-open .nav-toggle-icon span { background: transparent; }
+  .nav-open .nav-toggle-icon span::before { transform: rotate(45deg); }
+  .nav-open .nav-toggle-icon span::after { transform: rotate(-45deg); }
+  .site-nav.has-toggle .topbar nav { display: none; flex-basis: 100%; flex-direction: column; gap: 0; padding-bottom: var(--s1); }
+  .site-nav.nav-open .topbar nav { display: flex; }
+  .site-nav.has-toggle .topbar nav a { padding-block: var(--s2); border-bottom: 1px solid rgba(238,245,230,.14); }
+  .site-nav.has-toggle .topbar nav a:last-child { border-bottom: 0; }
+  .site-nav.has-toggle .topbar nav a[aria-current="page"] { color: var(--eraser); }
+}
 .page-hero-body { padding-block: var(--s5); }
 .page-hero-body h1 { font-family: var(--head); font-weight: 700; font-size: clamp(2.3rem, 6.5vw, 4.3rem); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 var(--s3); max-width: 14ch; }
 .page-hero-body .lede { max-width: 38ch; margin: 0; font-size: 1.43rem; line-height: 1.45; }
